@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  mongo:
+    image: mongo:6
+    restart: always
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: ./backend
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/assignment_db
+      - JWT_SECRET=change_this_secret
+      - NODE_ENV=development
+    ports:
+      - '4000:4000'
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
